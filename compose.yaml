@@ -12,6 +12,8 @@ services:
       ENABLE_WEB_SEARCH: "false"
       ENABLE_COMMUNITY_SHARING: "false"
       ENABLE_PERSISTENT_CONFIG: "false"
+      # Start with lightweight chat; enable specific tools only after validation.
+      DEFAULT_MODEL_METADATA: '{"capabilities":{"builtin_tools":false}}'
       WEBUI_AUTH: "true"
       ENABLE_SIGNUP: "${AEGIS_BOOTSTRAP_SIGNUP:-false}"
       WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY:?Generate a unique local key as described in README.md}"

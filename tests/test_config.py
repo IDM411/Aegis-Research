@@ -1,6 +1,7 @@
 """Static configuration regression tests; not runtime security evidence."""
 from pathlib import Path
 import unittest
+import json
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,9 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(env["ENABLE_SIGNUP"], "${AEGIS_BOOTSTRAP_SIGNUP:-false}")
         self.assertTrue(env["WEBUI_SECRET_KEY"].startswith("${WEBUI_SECRET_KEY:?"))
         self.assertIn("no-new-privileges:true", self.ui["security_opt"])
+
+    def test_lightweight_model_default(self):
+        self.assertIs(json.loads(self.ui['environment']['DEFAULT_MODEL_METADATA'])['capabilities']['builtin_tools'], False)
 
     def test_lm_studio_overlay_only_changes_local_provider(self):
         overlay = yaml.safe_load((ROOT / "compose.lmstudio.yaml").read_text())
