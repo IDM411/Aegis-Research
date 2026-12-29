@@ -1,0 +1,11 @@
+# Explicit opt-in overlay; never exposes an additional host port.
+services:
+  webui:
+    environment:
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URL: "http://host.docker.internal:1234/v1"
+      OPENAI_API_BASE_URLS: "http://host.docker.internal:1234/v1"
+      OPENAI_API_KEY: "${LM_STUDIO_API_TOKEN:-lm-studio}"
+      OPENAI_API_KEYS: "${LM_STUDIO_API_TOKEN:-lm-studio}"
+      ENABLE_OPENAI_API_PASSTHROUGH: "false"

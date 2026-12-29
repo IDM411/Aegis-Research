@@ -14,6 +14,7 @@ All runtime gates start **pending**. Static checks are not proof of privacy.
 - [ ] After image/model provisioning, temporarily disconnect internet (only if convenient), retest local chat; no hosted model fallback.
 - [ ] Stop/restart UI; verify synthetic chat persists and auth still works.
 - [ ] Record disk use, VRAM use, failures, image provenance and any outbound traffic; do not publish logs.
+- [ ] Optional LM Studio: verify port 1234 loopback-only, run profile verifier, generate synthetic response and compare speed against Ollama. No hosted fallback; retain same UI volume. See docs/LM_STUDIO.md.
 - [ ] Review evidence with owner before declaring Phase 1 accepted.
 
 ## Phase 2 — controlled search
