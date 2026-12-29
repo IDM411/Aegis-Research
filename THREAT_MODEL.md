@@ -12,7 +12,7 @@ Prompts, histories, local documents, credentials, search terms, source URLs, dev
 | Secret or history committed to public Git | Ignore local secrets and data; review staged files | Inspect git status and staged diff before commits; ignores do not protect tracked files or arbitrary copies. |
 | Unauthorized local access | Unique administrator password and secret; disable signup after first account | Verify signup blocked in fresh private browser; device encryption and local malware remain owner concerns. |
 | Untrusted upstream image | Version pin and documented provenance | Review advisories, digest and license before sensitive use; no upstream audit yet. |
-| Search query and IP exposure | No search in phase 1 | Future explicit consent, gateway policy and fail-closed tests. Search providers and visited sites may still log requests. |
+| Search query and IP exposure | No search in phase 1; opt-in manual query/approval for phase 2A; separate search bridge with no host port | No VPN enforcement yet. Query and IP may be disclosed to DuckDuckGo and Wikipedia; verify cancellation, routing and failure behavior. Network bridge is not an outbound allowlist. |
 | Prompt injection or SSRF in pages | No research tools or autonomous browsing in phase 1 | Before enabling: untrusted text treatment, no privileged tool access, DNS/redirect validation and blocked private/link-local addresses. |
 | Deletion or disk exhaustion | Named volume and no duplicate model downloads | Monitor Docker disk growth, private backups and restoration tests. |
 

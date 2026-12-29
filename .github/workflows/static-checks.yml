@@ -21,3 +21,9 @@ jobs:
           WEBUI_SECRET_KEY: ci-synthetic-placeholder-not-a-real-secret
         run: |
           docker compose -f compose.yaml -f compose.lmstudio.yaml config --format json | python -c 'import json,sys; ui=json.load(sys.stdin)["services"]["webui"]; e=ui["environment"]; assert len(ui["ports"])==1 and ui["ports"][0]["host_ip"]=="127.0.0.1"; assert e["OPENAI_API_BASE_URLS"]=="http://host.docker.internal:1234/v1" and e["ENABLE_OLLAMA_API"]=="false" and e["ENABLE_OPENAI_API"]=="true"; assert e["ENABLE_WEB_SEARCH"]=="false" and e["WEBUI_AUTH"]=="true"'
+      - name: Validate manual search overlay
+        env:
+          WEBUI_SECRET_KEY: ci-synthetic-placeholder-not-a-real-secret
+          SEARXNG_SECRET: ci-synthetic-search-placeholder
+        run: |
+          docker compose -f compose.yaml -f compose.lmstudio.yaml -f compose.search.yaml config --format json | python -c 'import json,sys; c=json.load(sys.stdin); s=c["services"]["searxng"]; w=c["services"]["webui"]; assert not s.get("ports"); assert set(s["networks"])=={"search-egress"}; assert "search-egress" not in w["networks"]; assert w["environment"]["ENABLE_WEB_SEARCH"]=="false"'

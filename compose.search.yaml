@@ -1,0 +1,25 @@
+# Opt-in search only. This service must not join the WebUI network.
+services:
+  searxng:
+    image: ghcr.io/searxng/searxng:2026.12.6-410179429@sha256:a7060bfb0846b7105a21b1fb4ad0bf33751a3c11ede88a3764e207adebe1c079
+    environment:
+      SEARXNG_SETTINGS_PATH: /aegis/settings.yml
+      SEARXNG_SECRET: "${SEARXNG_SECRET:?Generate an independent local research secret per docs/SEARCH.md}"
+    volumes:
+      - ./research:/aegis:ro
+      - search-cache:/var/cache/searxng
+    networks:
+      - search-egress
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+networks:
+  search-egress:
+    driver: bridge
+volumes:
+  search-cache:
