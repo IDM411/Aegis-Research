@@ -1,0 +1,29 @@
+name: aegis-research
+services:
+  webui:
+    image: ghcr.io/open-webui/open-webui:v0.14.3
+    ports:
+      - "127.0.0.1:3000:8080"
+    environment:
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      ENABLE_OLLAMA_API: "true"
+      ENABLE_OPENAI_API: "false"
+      OFFLINE_MODE: "true"
+      ENABLE_WEB_SEARCH: "false"
+      ENABLE_COMMUNITY_SHARING: "false"
+      ENABLE_PERSISTENT_CONFIG: "false"
+      WEBUI_AUTH: "true"
+      ENABLE_SIGNUP: "${AEGIS_BOOTSTRAP_SIGNUP:-false}"
+      WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY:?Generate a unique local key as described in README.md}"
+    volumes:
+      - webui-data:/app/backend/data
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
+volumes:
+  webui-data:

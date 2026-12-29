@@ -1,0 +1,31 @@
+# Architecture
+
+## Phase 1: local chat
+
+```text
+Browser (Windows) -- 127.0.0.1:3000 --> Docker Desktop / Open WebUI
+                                           | named local data volume
+                                           +--> host.docker.internal:11434
+                                                 Windows Ollama (existing models, GPU)
+```
+
+Windows-native Ollama avoids another model store and avoids requiring GPU passthrough into containers. Docker Desktop publishes only the UI's loopback port. Host Ollama must be separately configured local-only. Container networking does not itself prohibit outbound traffic; no egress guarantee is made at this stage.
+
+## Planned research profile
+
+- SearXNG: private service endpoint, no public port; public search providers receive search queries.
+- Research worker (evaluate Local Deep Research): bounded jobs, citation extraction, explicit query approval, timeouts, source provenance; no arbitrary system commands.
+- Page extraction (evaluate Crawl4AI only if needed): untrusted content, sandboxed process, public HTTP(S) only, redirect/DNS checks, response size limits; no authenticated browser by default.
+- Egress gateway: enforce allowlisted routes and DNS, optional VPN with tested failure-closed policy; no direct fallback. Test query, page fetch and DNS separately.
+- Local documents are isolated from public search inputs. Search is opt-in, not automatically triggered by local prompts.
+- Tailscale access and Nobara migration are later, explicit owner-reviewed deployment profiles; no public forwarding.
+
+## Data boundaries
+
+Git contains only configurations, code and synthetic tests. The Docker volume and Windows model store are private runtime state. Local does not mean encrypted at rest; use device encryption and private backups. Avoid externally hosted models and sharing features. Store secrets in local ignored configuration.
+
+## Decision records
+
+- Start with one UI container and existing host Ollama. Revisit only after measuring storage and GPU usage.
+- Pin Open WebUI to v0.14.3 initially; immutable digest and security advisory review are follow-up gates before sensitive use.
+- No universal browsing/anonymity promise; browser traffic outside this system is unaffected.
