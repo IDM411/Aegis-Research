@@ -17,7 +17,7 @@ The explicit compose.lmstudio.yaml overlay disables Ollama integration and sets 
 
 ## Planned research profile
 
-- SearXNG: optional separate search-egress bridge, no host port and no WebUI connection. Windows operator explicitly approves a public query, then a bounded client inside the search container makes a local POST request. SearXNG queries DuckDuckGo and Wikipedia. Source URLs are returned but not fetched. Public providers receive queries and source IP; enforcement later.
+- SearXNG: optional separate search-egress bridge, no host port and no WebUI connection. Windows operator explicitly approves a public query, then a bounded client inside the search container makes a local POST request. SearXNG queries DuckDuckGo and Brave Search. Source URLs are returned but not fetched. Public providers receive queries and source IP; enforcement later.
 - Research worker (evaluate Local Deep Research): bounded jobs, citation extraction, explicit query approval, timeouts, source provenance; no arbitrary system commands.
 - Page extraction (evaluate Crawl4AI only if needed): untrusted content, sandboxed process, public HTTP(S) only, redirect/DNS checks, response size limits; no authenticated browser by default.
 - Egress gateway: enforce allowlisted routes and DNS, optional VPN with tested failure-closed policy; no direct fallback. Test query, page fetch and DNS separately.

@@ -2,7 +2,7 @@ use_default_settings:
   engines:
     keep_only:
       - duckduckgo
-      - wikipedia
+      - brave
 general:
   debug: false
   instance_name: Aegis Search
@@ -22,5 +22,5 @@ server:
 engines:
   - name: duckduckgo
     disabled: false
-  - name: wikipedia
+  - name: brave
     disabled: false

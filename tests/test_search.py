@@ -23,7 +23,7 @@ class SearchTests(unittest.TestCase):
 
     def test_explicit_engines_and_formats(self):
         cfg = yaml.safe_load((ROOT / "research/settings.yml").read_text())
-        self.assertEqual(cfg["use_default_settings"]["engines"]["keep_only"], ["duckduckgo", "wikipedia"])
+        self.assertEqual(cfg["use_default_settings"]["engines"]["keep_only"], ["duckduckgo", "brave"])
         self.assertFalse(cfg["general"]["debug"])
         self.assertEqual(cfg["search"]["autocomplete"], "")
         self.assertIn("json", cfg["search"]["formats"])
@@ -35,7 +35,26 @@ class SearchTests(unittest.TestCase):
         data = urllib.parse.parse_qs(req.data.decode())
         self.assertEqual(data["q"], ["test & format=other"])
         self.assertEqual(data["format"], ["json"])
-        self.assertEqual(data["engines"], ["duckduckgo,wikipedia"])
+        self.assertEqual(data["engines"], ["duckduckgo,brave"])
+
+    def test_engine_selection_and_diagnostics(self):
+        for engine in ("duckduckgo", "brave"):
+            data = urllib.parse.parse_qs(search_client.make_request("public", engine).data.decode())
+            self.assertEqual(data["engines"], [engine])
+        with self.assertRaises(ValueError):
+            search_client.make_request("public", "unknown")
+        output = search_client.clean_results({"results": [], "unresponsive_engines": [
+            ["duckduckgo", "Suspended: CAPTCHA query confidential"],
+            ["brave", "HTTP 429: sensitive text"],
+            ["private-value", "unrecognized detail"]
+        ]})
+        self.assertEqual(output["engine_errors"], [
+            {"engine": "duckduckgo", "category": "captcha"},
+            {"engine": "brave", "category": "rate_limit"},
+            {"engine": "unknown", "category": "other"}
+        ])
+        self.assertNotIn("confidential", str(output))
+        self.assertNotIn("sensitive text", str(output))
 
     def test_reject_bad_query_and_response(self):
         for q in ("", "x" * 301, "hello\nworld"):

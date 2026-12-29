@@ -1,6 +1,6 @@
 # Phase 2A: manual public search
 
-This profile adds SearXNG on a separate Docker bridge network with no published port or connection to Open WebUI. It intentionally keeps autonomous or AI-generated searches OFF. The selected public upstreams are DuckDuckGo and Wikipedia; query disclosure and network metadata remain visible to those providers. No VPN enforcement exists yet. This is not an anonymous browsing solution. Use only harmless public test queries.
+This profile adds SearXNG on a separate Docker bridge network with no published port or connection to Open WebUI. It intentionally keeps autonomous or AI-generated searches OFF. The selected public upstreams are DuckDuckGo and Brave Search; query disclosure and network metadata remain visible to those providers. No VPN enforcement exists yet. This is not an anonymous browsing solution. Use only harmless public test queries.
 
 ## Start (Windows, from repository root)
 
@@ -38,3 +38,20 @@ The port command should report no published port. Check that WebUI remains up. T
 - Add AI source summarization only after a reviewed consent workflow; do not enable the default automatic Open WebUI search toggle as a shortcut.
 
 Upstream references: https://docs.searxng.org/admin/installation-docker ; https://docs.searxng.org/admin/settings/settings.html ; https://docs.searxng.org/dev/search_api.html ; https://github.com/searxng/searxng/pkgs/container/searxng
+
+## Laptop incident: upstream engine unavailable
+
+Initial deployment succeeded, but the first approved synthetic query returned no results. Runtime logs explicitly reported that Wikipedia requires general.contact_url; it never registered. Rather than sharing a personal/project contact URL, replace Wikipedia with SearXNG's Brave web engine (not the paid Brave API). The exact selected providers are displayed before approval. No search is issued automatically. A separate bot-detection message about missing forwarded headers appeared; that alone does not establish the reason for DuckDuckGo failure. The client now reports coarse upstream categories without echoing raw error messages. If both fail, diagnose one at a time:
+
+```powershell
+powershell -NoProfile -File scripts/Search-Aegis.ps1 -Engine Brave
+powershell -NoProfile -File scripts/Search-Aegis.ps1 -Engine DuckDuckGo
+```
+
+Restart only SearXNG after updating the branch so it reloads settings:
+
+```powershell
+docker compose -f compose.yaml -f compose.lmstudio.yaml -f compose.search.yaml up -d --no-deps --force-recreate searxng
+```
+
+The replacement engine is not yet runtime-verified; if upstreams deny automated access, respect that failure rather than evading restrictions.
