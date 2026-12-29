@@ -11,6 +11,10 @@ Browser (Windows) -- 127.0.0.1:3000 --> Docker Desktop / Open WebUI
 
 Windows-native Ollama avoids another model store and avoids requiring GPU passthrough into containers. Docker Desktop publishes only the UI's loopback port. Host Ollama must be separately configured local-only. Container networking does not itself prohibit outbound traffic; no egress guarantee is made at this stage.
 
+## Optional LM Studio runtime
+
+The explicit compose.lmstudio.yaml overlay disables Ollama integration and sets the sole OpenAI-compatible API endpoint to http://host.docker.internal:1234/v1. LM Studio runs natively on Windows with existing models, and the WebUI continues using the same loopback port and local data volume. No cloud API key or endpoint is needed. Run one native inference runtime at a time to conserve VRAM. Network enforcement remains a separate gate.
+
 ## Planned research profile
 
 - SearXNG: private service endpoint, no public port; public search providers receive search queries.

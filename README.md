@@ -47,6 +47,10 @@ docker compose version
 
 If the container cannot reach Ollama, check that Ollama is running and `http://127.0.0.1:11434/api/version` works on Windows. The container connects through Docker Desktop's `host.docker.internal`. If that route fails, stop and troubleshoot the host networking/firewall without disabling security controls or exposing Ollama to the LAN. Do not add a second model installation as a workaround.
 
+## Optional LM Studio runtime
+
+If you already have LM Studio and local models, see [LM Studio setup](docs/LM_STUDIO.md) for the opt-in profile and verification. The default remains Ollama. Both profiles reuse the same local WebUI storage; run only one inference runtime at a time on the laptop.
+
 ## Operations
 
 - Stop while keeping conversations: `docker compose down`.
@@ -56,7 +60,7 @@ If the container cannot reach Ollama, check that Ollama is running and `http://1
 - Do not run `down -v` unless you intend to irreversibly delete the UI volume; back it up privately first.
 - The default deployment keeps UI data in a named Docker volume. Windows Ollama keeps its existing model files outside this repository.
 
-Phase 1 disables cloud provider integration, web search, community sharing, and automatic downloads/checks through app configuration. These are not a network kill switch; Docker and Windows can still communicate externally. Sensitive use is out of scope until separate egress tests and privacy review pass. Document uploads/RAG, external tools, autonomous browsing, and remote access are deliberately deferred.
+Phase 1 configures only a local inference endpoint (Ollama by default, LM Studio via explicit overlay), disables web search, community sharing, and automatic downloads/checks through app configuration. These are not a network kill switch; Docker and Windows can still communicate externally. Sensitive use is out of scope until separate egress tests and privacy review pass. Document uploads/RAG, external tools, autonomous browsing, and remote access are deliberately deferred.
 
 ## Project references
 

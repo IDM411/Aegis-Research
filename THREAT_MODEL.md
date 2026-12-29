@@ -7,8 +7,8 @@ Prompts, histories, local documents, credentials, search terms, source URLs, dev
 
 | Risk | Initial mitigation | Verification / remaining risk |
 |---|---|---|
-| Public service exposure | Loopback UI publication; host Ollama default loopback; authenticated UI | Verify host listeners and non-reachability from another device. Host gateway reachability must be tested. |
-| Cloud inference or background calls | Disable OpenAI provider, offline mode, community sharing and web search; disable Ollama cloud on Windows | Verify Ollama logs; inspect settings and network traffic. App flags alone do not enforce egress. |
+| Public service exposure | Loopback UI publication; host inference backend loopback; authenticated UI | Verify host listeners and non-reachability from another device. Host gateway reachability must be tested. |
+| Cloud inference or background calls | Disable OpenAI provider by default; LM Studio overlay enables only its local compatible endpoint; offline mode, community sharing and web search disabled; disable Ollama cloud on Windows | Verify chosen runtime and endpoint; inspect settings and network traffic. App flags alone do not enforce egress. |
 | Secret or history committed to public Git | Ignore local secrets and data; review staged files | Inspect git status and staged diff before commits; ignores do not protect tracked files or arbitrary copies. |
 | Unauthorized local access | Unique administrator password and secret; disable signup after first account | Verify signup blocked in fresh private browser; device encryption and local malware remain owner concerns. |
 | Untrusted upstream image | Version pin and documented provenance | Review advisories, digest and license before sensitive use; no upstream audit yet. |

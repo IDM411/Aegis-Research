@@ -16,3 +16,8 @@ jobs:
         env:
           WEBUI_SECRET_KEY: ci-synthetic-placeholder-not-a-real-secret
         run: docker compose config --quiet
+      - name: Validate LM Studio overlay
+        env:
+          WEBUI_SECRET_KEY: ci-synthetic-placeholder-not-a-real-secret
+        run: |
+          docker compose -f compose.yaml -f compose.lmstudio.yaml config --format json | python -c 'import json,sys; ui=json.load(sys.stdin)["services"]["webui"]; e=ui["environment"]; assert len(ui["ports"])==1 and ui["ports"][0]["host_ip"]=="127.0.0.1"; assert e["OPENAI_API_BASE_URLS"]=="http://host.docker.internal:1234/v1" and e["ENABLE_OLLAMA_API"]=="false" and e["ENABLE_OPENAI_API"]=="true"; assert e["ENABLE_WEB_SEARCH"]=="false" and e["WEBUI_AUTH"]=="true"'
