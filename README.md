@@ -51,6 +51,10 @@ If the container cannot reach Ollama, check that Ollama is running and `http://1
 
 If you already have LM Studio and local models, see [LM Studio setup](docs/LM_STUDIO.md) for the opt-in profile and verification. The default remains Ollama. Both profiles reuse the same local WebUI storage; run only one inference runtime at a time on the laptop.
 
+## Optional manual public search
+
+[Phase 2A: SearXNG](docs/SEARCH.md) adds a separate explicitly approved command-line search profile. No automatic AI browsing or VPN protection yet. The search service is not published to the host.
+
 ## Operations
 
 - Stop while keeping conversations: `docker compose down`.

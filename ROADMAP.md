@@ -19,10 +19,11 @@ All runtime gates start **pending**. Static checks are not proof of privacy.
 - [ ] Review evidence with owner before declaring Phase 1 accepted.
 
 ## Phase 2 — controlled search
-- [ ] Evaluate and pin SearXNG; no extra host port.
-- [ ] Explicit query preview/approval; queries are external data disclosures.
-- [ ] Source links and search failure handling; no silent fallback.
-- [ ] Test DNS/HTTP routing and unwanted disclosure using synthetic queries.
+- [x] Draft pinned opt-in SearXNG profile with no published port and separate bridge; actual container startup pending.
+- [x] Implement explicit manual query preview/approval; queries are external data disclosures. Cancellation runtime test pending.
+- [x] Implement bounded source metadata output and explicit client-side failure; upstream behavior and search runtime pending.
+- [x] Initial SearXNG runtime responds to approved query and reports no results; logs show Wikipedia registration failure (missing contact URL). Replaced with Brave web engine and added coarse upstream diagnostics; retest pending.
+- [ ] Test actual search results and DNS/HTTP routing and unwanted disclosure using synthetic queries.
 
 ## Phase 3 — deep research
 - [ ] Evaluate Local Deep Research and extraction components; confirm resource use and licenses.
