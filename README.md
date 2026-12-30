@@ -2,7 +2,7 @@
 
 A personal, laptop-first, local AI research environment. The objective is to control where prompts, documents, histories, and network requests go—not to promise anonymity.
 
-**Status:** Local LM Studio chat demonstrated on the Windows laptop; full security acceptance remains pending. Optional SearXNG ran but upstreams blocked automated requests. Offline import and retrieval demonstrated on the laptop; direct webpage retrieval is the next opt-in capability; no VPN enforcement yet.
+**Status:** Local LM Studio chat demonstrated on the Windows laptop; full security acceptance remains pending. Optional SearXNG ran but upstreams blocked automated requests. Offline import and retrieval demonstrated on the laptop; direct webpage retrieval and manual offline indexing of the page demonstrated; local evidence synthesis is the next opt-in capability; no VPN enforcement yet.
 
 ## Quick start (Windows)
 
@@ -57,7 +57,11 @@ If you already have LM Studio and local models, see [LM Studio setup](docs/LM_ST
 
 ## Optional direct webpage retrieval
 
-[Phase 2C: approved webpage retrieval](docs/FETCH.md) adds a one-shot HTTPS text fetch worker, separate from the local corpus and AI. It requires an explicit URL and confirmation, stages extracted text for manual review and never automatically searches or follows redirects. The laptop runtime and egress checks are pending; no VPN enforcement.
+[Phase 2C: approved webpage retrieval](docs/FETCH.md) adds a one-shot HTTPS text fetch worker, separate from the local corpus and AI. It requires an explicit URL and confirmation, stages extracted text for manual review and never automatically searches or follows redirects. The owner demonstrated public page retrieval and subsequent local indexing/search; independent egress checks remain pending; no VPN enforcement.
+
+## Local evidence-grounded answers
+
+[Phase 3A: local research synthesis](docs/RESEARCH.md) selects up to four passages offline with the index mounted read-only, then asks the existing Windows LM Studio server on loopback after explicit approval. No web access, tools, cloud provider or new image required by this path. Citation labels map to the retrieved passages, not independent fact verification. Windows acceptance is pending.
 
 ## Optional manual public search
 

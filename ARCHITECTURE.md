@@ -21,6 +21,10 @@ The core research path must work without a commercial search service, account, A
 
 Phase 2C introduces approved direct public webpage retrieval: a separate one-shot existing-image worker with only its code and staging directory mounted. The worker validates HTTPS DNS hostnames, verifies public IPv4 DNS answers, connects to one numeric address with TLS hostname validation, rejects redirects and bounded unsupported responses, and extracts HTML/plain text without JavaScript or subresource requests. User reviews and copies staged text into the offline source directory. The Docker bridge is not a network firewall; independent egress checks and later enforcement remain required. Next: browser-assisted selection and local citation-aware synthesis. Treat every source as untrusted data, never instructions. External discovery remains optional, and a missing provider must never block offline research.
 
+## Local evidence synthesis
+
+A network-disabled one-shot evidence selector reads the existing index through a read-only mount and returns up to four passages, local citation labels and a bounded model request. Windows PowerShell receives the packet; only after ASK consent does it POST to the fixed loopback LM Studio chat-completions endpoint. Proxies, redirects, cookies and fallback are disabled in the client; no tools or search endpoint is included. The model gets selected titles and excerpts, not the entire database or local citation IDs/URLs. The answer and source map are returned as local JSON. Citation-label checks are syntactic only; prompt injection and unsupported claims remain possible. LM Studio and Windows network enforcement remain separate gates. No WebUI changes or data migration.
+
 ## Optional and planned online research profile
 
 - SearXNG: optional separate search-egress bridge, no host port and no WebUI connection. Windows operator explicitly approves a public query, then a bounded client inside the search container makes a local POST request. SearXNG queries DuckDuckGo and Brave Search. Source URLs are returned but not fetched. Public providers receive queries and source IP; enforcement later.
