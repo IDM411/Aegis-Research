@@ -55,3 +55,5 @@ docker compose -f compose.yaml -f compose.lmstudio.yaml -f compose.search.yaml u
 ```
 
 The replacement engine is not yet runtime-verified; if upstreams deny automated access, respect that failure rather than evading restrictions.
+
+Owner follow-up: direct Brave and DuckDuckGo tests returned rate_limit and captcha respectively. A separate Tavily keyless request was also IP-rate-limited. Respect upstream restrictions. Do not add a mandatory search API or automatic fallback. The [offline research index](OFFLINE.md) is now the core path; this profile remains optional.

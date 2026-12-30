@@ -14,6 +14,7 @@ Prompts, histories, local documents, credentials, search terms, source URLs, dev
 | Untrusted upstream image | Version pin and documented provenance | Review advisories, digest and license before sensitive use; no upstream audit yet. |
 | Search query and IP exposure | No search in phase 1; opt-in manual query/approval for phase 2A; separate search bridge with no host port | No VPN enforcement yet. Query and IP may be disclosed to DuckDuckGo and Brave Search; verify cancellation, routing and failure behavior. Network bridge is not an outbound allowlist. |
 | Prompt injection or SSRF in pages | No research tools or autonomous browsing in phase 1 | Before enabling: untrusted text treatment, no privileged tool access, DNS/redirect validation and blocked private/link-local addresses. |
+| Offline corpus exposure | Explicit file imports only; ignored local data directory; separate one-shot container with no network and no WebUI/SearXNG mount | Confirm on laptop; stored text and index are not encrypted by Aegis, source metadata is unverified, no automatic deletion or total-size quota yet. Never import sensitive material during testing. |
 | Deletion or disk exhaustion | Named volume and no duplicate model downloads | Monitor Docker disk growth, private backups and restoration tests. |
 
 ## Gate
