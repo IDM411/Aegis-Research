@@ -15,7 +15,13 @@ Windows-native Ollama avoids another model store and avoids requiring GPU passth
 
 The explicit compose.lmstudio.yaml overlay disables Ollama integration and sets the sole OpenAI-compatible API endpoint to http://host.docker.internal:1234/v1. LM Studio runs natively on Windows with existing models, and the WebUI continues using the same loopback port and local data volume. No cloud API key or endpoint is needed. Run one native inference runtime at a time to conserve VRAM. Network enforcement remains a separate gate.
 
-## Planned research profile
+## Offline-first research
+
+The core research path must work without a commercial search service, account, API key, subscription, or network access once its runtime is provisioned. A separate one-shot process reuses the existing UI image with Docker networking disabled, read-only code/source mounts, and a writable ignored local index directory. It does not load models, mount WebUI state, or connect to SearXNG. Explicit text imports become bounded passages in SQLite FTS5; local queries return ranked excerpts with stable source-version/passage identifiers and user-provided provenance. No external fallback. This is not a global web index, nor are provenance labels independently verified.
+
+Planned next: approved direct public page retrieval with independently tested URL/DNS/redirect and egress controls; browser-assisted source selection; then local citation-aware synthesis. Treat every source as untrusted data, never instructions. External discovery remains optional, and a missing provider must never block offline research.
+
+## Optional and planned online research profile
 
 - SearXNG: optional separate search-egress bridge, no host port and no WebUI connection. Windows operator explicitly approves a public query, then a bounded client inside the search container makes a local POST request. SearXNG queries DuckDuckGo and Brave Search. Source URLs are returned but not fetched. Public providers receive queries and source IP; enforcement later.
 - Research worker (evaluate Local Deep Research): bounded jobs, citation extraction, explicit query approval, timeouts, source provenance; no arbitrary system commands.

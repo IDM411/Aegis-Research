@@ -2,7 +2,7 @@
 
 A personal, laptop-first, local AI research environment. The objective is to control where prompts, documents, histories, and network requests go—not to promise anonymity.
 
-**Status:** Phase 1 starter configuration; laptop acceptance testing is pending. No search or VPN is deployed yet.
+**Status:** Local LM Studio chat demonstrated on the Windows laptop; full security acceptance remains pending. Optional SearXNG ran but upstreams blocked automated requests. Offline research is the next core capability; no VPN enforcement yet.
 
 ## Quick start (Windows)
 
@@ -51,9 +51,13 @@ If the container cannot reach Ollama, check that Ollama is running and `http://1
 
 If you already have LM Studio and local models, see [LM Studio setup](docs/LM_STUDIO.md) for the opt-in profile and verification. The default remains Ollama. Both profiles reuse the same local WebUI storage; run only one inference runtime at a time on the laptop.
 
+## Offline research (no search provider required)
+
+[Phase 2B: local research index](docs/OFFLINE.md) imports explicitly selected UTF-8 text or Markdown files and searches them using SQLite full-text search. It reuses the existing UI image in a separate network-disabled process; no external API, model download, or search container is required. The first version exposes a PowerShell command-line workflow, not automatic WebUI integration. Only use synthetic/public material until the privacy checks pass.
+
 ## Optional manual public search
 
-[Phase 2A: SearXNG](docs/SEARCH.md) adds a separate explicitly approved command-line search profile. No automatic AI browsing or VPN protection yet. The search service is not published to the host.
+[Phase 2A: SearXNG](docs/SEARCH.md) adds a separate explicitly approved command-line search profile. No automatic AI browsing or VPN protection yet; upstream rate limits and CAPTCHA can make results unavailable. This is not a requirement for offline research. The search service is not published to the host.
 
 ## Operations
 
