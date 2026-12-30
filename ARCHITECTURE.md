@@ -23,7 +23,11 @@ Phase 2C introduces approved direct public webpage retrieval: a separate one-sho
 
 ## Local evidence synthesis
 
-A network-disabled one-shot evidence selector reads the existing index through a read-only mount and returns up to four passages, local citation labels and a bounded model request. Windows PowerShell receives the packet; only after ASK consent does it POST to the fixed loopback LM Studio chat-completions endpoint. Proxies, redirects, cookies and fallback are disabled in the client; no tools or search endpoint is included. The model gets selected titles and excerpts, not the entire database or local citation IDs/URLs. The answer and source map are returned as local JSON. Citation-label checks are syntactic only; prompt injection and unsupported claims remain possible. LM Studio and Windows network enforcement remain separate gates. No WebUI changes or data migration.
+A network-disabled one-shot evidence selector reads the existing index through a read-only mount and returns up to four passages, local citation labels and a bounded model request. Windows PowerShell receives the packet; only after ASK consent does it POST to the fixed loopback LM Studio chat-completions endpoint. Proxies, redirects, cookies and fallback are disabled in the client; no tools or search endpoint is included. The model gets selected titles and excerpts, not the entire database or local citation IDs/URLs. The answer and source map are returned as readable local text by default or exact JSON with -Json. Citation-label checks are syntactic only; prompt injection and unsupported claims remain possible. LM Studio and Windows network enforcement remain separate gates. No WebUI changes or data migration.
+
+## Reviewed collection handoff
+
+Phase 3B wraps the existing online worker with an explicit FETCH confirmation, receives bounded staging metadata and displays a short text preview. After a distinct IMPORT confirmation, a second container with no network reads the staged file via a read-only mount, verifies the content-addressed filename against URL, title and text, and writes the existing index. The online worker still never mounts the corpus. Integrity is not authenticity or truth verification. No database migration or automatic website discovery; exact source-title/content deduplication semantics remain unchanged.
 
 ## Optional and planned online research profile
 

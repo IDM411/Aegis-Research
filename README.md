@@ -2,7 +2,7 @@
 
 A personal, laptop-first, local AI research environment. The objective is to control where prompts, documents, histories, and network requests go—not to promise anonymity.
 
-**Status:** Local LM Studio chat demonstrated on the Windows laptop; full security acceptance remains pending. Optional SearXNG ran but upstreams blocked automated requests. Offline import and retrieval demonstrated on the laptop; direct webpage retrieval and manual offline indexing of the page demonstrated; local evidence synthesis is the next opt-in capability; no VPN enforcement yet.
+**Status:** Local LM Studio chat demonstrated on the Windows laptop; full security acceptance remains pending. Optional SearXNG ran but upstreams blocked automated requests. Offline import and retrieval demonstrated on the laptop; direct webpage retrieval and manual offline indexing of the page demonstrated; local evidence synthesis demonstrated with Ornith on Windows; no VPN enforcement yet.
 
 ## Quick start (Windows)
 
@@ -61,7 +61,11 @@ If you already have LM Studio and local models, see [LM Studio setup](docs/LM_ST
 
 ## Local evidence-grounded answers
 
-[Phase 3A: local research synthesis](docs/RESEARCH.md) selects up to four passages offline with the index mounted read-only, then asks the existing Windows LM Studio server on loopback after explicit approval. No web access, tools, cloud provider or new image required by this path. Citation labels map to the retrieved passages, not independent fact verification. Windows acceptance is pending.
+[Phase 3A: local research synthesis](docs/RESEARCH.md) selects up to four passages offline with the index mounted read-only, then asks the existing Windows LM Studio server on loopback after explicit approval. No web access, tools, cloud provider or new image required by this path. Citation labels map to the retrieved passages, not independent fact verification. Owner demonstrated a cited answer on Windows. Broader quality and privacy acceptance remains pending.
+
+## Shorter research workflow
+
+[Phase 3B: collection and readable answers](docs/COLLECT.md) adds one command to approve a public URL, stage the content and approve local import without manually copying files. The online and offline workers remain separated. Research answers default to readable text and source labels; use -Json for full evidence. Windows runtime tests for these changes remain pending.
 
 ## Optional manual public search
 

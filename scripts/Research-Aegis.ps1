@@ -1,8 +1,12 @@
 param(
     [ValidatePattern('^[A-Za-z0-9_.:/-]{1,160}$')]
-    [string]$Model = 'ornith-1.5-9b'
+    [string]$Model = 'ornith-1.5-9b',
+    [switch]$Json
 )
 $ErrorActionPreference = 'Stop'
+function Safe-TerminalText([string]$Value) {
+    return ($Value -replace '[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\p{Cf}]','')
+}
 $root = Split-Path -Parent $PSScriptRoot
 $code = Join-Path $root 'offline'
 $index = Join-Path $root 'data/offline/index'
@@ -29,8 +33,7 @@ if (@($packet.sources).Count -eq 0 -or $null -eq $packet.request) {
 }
 Write-Host "Selected $(@($packet.sources).Count) local passages for $Model at 127.0.0.1:1234."
 foreach ($source in $packet.sources) {
-    # JSON escapes control characters in potentially untrusted imported labels.
-    Write-Host (@{ label=$source.label; title=$source.title; citation=$source.citation } | ConvertTo-Json -Compress)
+    Write-Host ('[{0}] {1}' -f $source.label,(Safe-TerminalText $source.title))
 }
 if ((Read-Host 'Type ASK to send selected evidence and question to your local model') -cne 'ASK') {
     Write-Host 'Cancelled. No model request attempted.'
@@ -76,11 +79,23 @@ try {
         Write-Warning 'Missing or unknown citation labels. Treat answer as unverified.'
         $state = 'failed'
     } else { $state = 'labels matched; claims not independently verified' }
-    # Preserve terminal safety by emitting JSON (including model output) rather than executing it.
+    # All model text is untrusted. No evaluation or automatic link opening.
     $refs = @($packet.sources | ForEach-Object {
         @{ label=$_.label; citation=$_.citation; title=$_.title; source_url=$_.source_url; passage=$_.passage }
     })
-    @{ answer=$answer; citation_check=$state; evidence=$refs; scope='local model; selected local evidence only' } | ConvertTo-Json -Depth 8
+    if ($Json) {
+        @{ answer=$answer; citation_check=$state; evidence=$refs; scope='local model; selected local evidence only' } | ConvertTo-Json -Depth 8
+    } else {
+        Write-Output (Safe-TerminalText $answer)
+        Write-Output "`nSources (retrieved passages):"
+        foreach ($ref in $refs) {
+            $title = Safe-TerminalText $ref.title
+            $url = if ($ref.source_url) { Safe-TerminalText $ref.source_url } else { '(local file; no URL)' }
+            Write-Output ("[{0}] {1} - {2} (passage {3})" -f $ref.label,$title,$url,$ref.citation)
+        }
+        Write-Output "`nCitation check: $state"
+        Write-Output 'Use -Json for the exact answer and full evidence.'
+    }
     if ($state -eq 'failed') { exit 1 }
 } catch {
     throw "Local inference failed. No alternate endpoint attempted. $($_.Exception.GetType().Name)"
