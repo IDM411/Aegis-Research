@@ -2,7 +2,7 @@
 
 A personal, laptop-first, local AI research environment. The objective is to control where prompts, documents, histories, and network requests go—not to promise anonymity.
 
-**Status:** Local LM Studio chat demonstrated on the Windows laptop; full security acceptance remains pending. Optional SearXNG ran but upstreams blocked automated requests. Offline research is the next core capability; no VPN enforcement yet.
+**Status:** Local LM Studio chat demonstrated on the Windows laptop; full security acceptance remains pending. Optional SearXNG ran but upstreams blocked automated requests. Offline import and retrieval demonstrated on the laptop; direct webpage retrieval is the next opt-in capability; no VPN enforcement yet.
 
 ## Quick start (Windows)
 
@@ -54,6 +54,10 @@ If you already have LM Studio and local models, see [LM Studio setup](docs/LM_ST
 ## Offline research (no search provider required)
 
 [Phase 2B: local research index](docs/OFFLINE.md) imports explicitly selected UTF-8 text or Markdown files and searches them using SQLite full-text search. It reuses the existing UI image in a separate network-disabled process; no external API, model download, or search container is required. The first version exposes a PowerShell command-line workflow, not automatic WebUI integration. Only use synthetic/public material until the privacy checks pass.
+
+## Optional direct webpage retrieval
+
+[Phase 2C: approved webpage retrieval](docs/FETCH.md) adds a one-shot HTTPS text fetch worker, separate from the local corpus and AI. It requires an explicit URL and confirmation, stages extracted text for manual review and never automatically searches or follows redirects. The laptop runtime and egress checks are pending; no VPN enforcement.
 
 ## Optional manual public search
 
