@@ -1,4 +1,5 @@
 """One explicitly approved HTTPS GET, with no redirects, proxies or model access."""
+import base64
 import hashlib
 import http.client
 import ipaddress
@@ -223,9 +224,24 @@ def timeout_handler(signum, frame):
     raise TimeoutError("Retrieval deadline exceeded.")
 
 
-def main():
+def approved_stdin():
+    # Only the interactive host wrapper invokes this mode after exact FETCH consent.
+    raw = sys.stdin.buffer.readline(4097).strip()
+    if len(raw) > 4096:
+        raise ValueError("Invalid input.")
+    url = base64.b64decode(raw, validate=True).decode("utf-8")
+    validate_url(url)
+    return url
+
+
+def main(argv=()):
     try:
-        url = approved_url()
+        if list(argv) == ["--approved-stdin"]:
+            url = approved_stdin()
+        elif not argv:
+            url = approved_url()
+        else:
+            raise ValueError("Unknown invocation.")
         if url is None:
             print("Cancelled; no DNS or HTTP request attempted.")
             return 0
@@ -244,4 +260,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

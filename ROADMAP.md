@@ -45,8 +45,15 @@ All runtime gates start **pending**. Static checks are not proof of privacy.
 ## Phase 3A — local evidence-grounded synthesis
 - [x] Implement read-only offline selection, bounded context, explicit local model approval and fixed loopback request without tools or external fallback.
 - [x] Attach deterministic source map and check model citation labels; no claim of semantic citation validation.
-- [ ] Laptop: test LM Studio inference with existing Python documentation and review claim support, no-match behavior, cancellation and stopping server/no fallback.
+- [x] Owner Windows laptop used Ornith with four selected passages and received a coherent cited answer using supplied Python documentation and synthetic example; reviewed example claims and exact label matches.
+- [ ] Laptop: test no-match behavior, cancellation and stopping server/no fallback.
 - [ ] Test adversarial source instructions, network isolation and context/latency; improve extraction and ranking before sensitive or general research.
+
+## Phase 3B — shorter collection and readable output
+- [x] Implement sequential FETCH and IMPORT approval, staging integrity verification, separate offline database writer and compact research output with opt-in full evidence JSON.
+- [x] Offline unit/static tests for modified metadata, changed content, unsafe paths, exact deduplication and separation of worker mounts.
+- [ ] Owner Windows runtime: collect a second public source; cancel one import and verify no write; check regular and -Json research output, compare citations.
+- [ ] Improve passage boundaries/formatting, diverse-source ranking and verification; source discovery and dedicated UI remain future steps.
 
 ## Phase 3 — deep research
 - [ ] Evaluate only optional research/extraction components if needed; confirm resource use and licenses. Core local retrieval and synthesis must not require a hosted provider.

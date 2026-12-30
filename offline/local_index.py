@@ -59,8 +59,14 @@ def connect(path):
 
 
 def import_source(db, directory, name, title, url=""):
-    title, url = validate_metadata(title, url)
     text = read_source(directory, name)
+    return import_text(db, text, title, url)
+
+
+def import_text(db, text, title, url=""):
+    title, url = validate_metadata(title, url)
+    if not text.strip() or "\x00" in text or len(text.encode("utf-8")) > MAX_BYTES:
+        raise ValueError("Source must contain bounded nonempty UTF-8 text.")
     source_id = hashlib.sha256(json.dumps([title, url, text], ensure_ascii=True)
                                .encode("ascii")).hexdigest()
     with db:
