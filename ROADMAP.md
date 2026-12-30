@@ -36,9 +36,17 @@ All runtime gates start **pending**. Static checks are not proof of privacy.
 ## Phase 2C — optional approved direct retrieval
 - [x] Implement single approved public HTTPS GET, IPv4 address validation and pinning, TLS hostname verification, rejection of redirects, bounded extraction, separate staging mount; no automatic or alternative provider requests.
 - [x] Mocked tests for approval, URL/DNS validation, TLS hostname and numeric socket pinning, HTTP failure/size handling and extraction; no real HTTP requests in local test environment.
-- [ ] Windows runtime test with public documentation; cancellation and invalid/private destination rejection; verify staging handoff and local citation retrieval.
+- [x] Owner Windows laptop fetched official Python documentation (25,522 bytes), manually imported 25 passages, then retrieved relevant passages matching the source URL and stable IDs.
+- [ ] Test cancellation and invalid/private destination rejection on Windows.
+- [ ] Improve text extraction preserving code indentation and passage boundaries; existing corpus remains unchanged until a separately reviewed reimport/version plan.
 - [ ] Verify actual DNS/HTTP egress and blocked destinations independently; Docker network bridge does not enforce public-only egress.
 - [ ] Add browser-assisted selection; no automatic discovery or crawling until approved and reviewed.
+
+## Phase 3A — local evidence-grounded synthesis
+- [x] Implement read-only offline selection, bounded context, explicit local model approval and fixed loopback request without tools or external fallback.
+- [x] Attach deterministic source map and check model citation labels; no claim of semantic citation validation.
+- [ ] Laptop: test LM Studio inference with existing Python documentation and review claim support, no-match behavior, cancellation and stopping server/no fallback.
+- [ ] Test adversarial source instructions, network isolation and context/latency; improve extraction and ranking before sensitive or general research.
 
 ## Phase 3 — deep research
 - [ ] Evaluate only optional research/extraction components if needed; confirm resource use and licenses. Core local retrieval and synthesis must not require a hosted provider.
