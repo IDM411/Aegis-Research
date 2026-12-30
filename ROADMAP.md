@@ -30,9 +30,15 @@ All runtime gates start **pending**. Static checks are not proof of privacy.
 - [x] Owner direction: no required external search provider or commercial API; SearXNG remains optional.
 - [x] Implement explicit UTF-8 text/Markdown import, local SQLite FTS5 retrieval, stable source-version/passage identifiers, bounded results and no fallback.
 - [x] Configure one-shot Docker execution with no network, no new image pull, separate local storage and no UI data mount.
-- [ ] Laptop: import a synthetic source, search, verify persistence/duplicate handling, confirm no network and no new image pull; test with SearXNG stopped.
+- [x] Owner Windows laptop imported synthetic demo.txt and retrieved the exact passage and matching stable citation in a subsequent search container.
+- [ ] Laptop: retest duplicate and no-match behavior, confirm no network and no new image pull; test with SearXNG stopped.
 - [ ] Add source removal, index size/retention policy and backup/restore before real research imports.
-- [ ] Add browser-assisted source selection and reviewed direct public webpage retrieval; no automatic discovery or fetch until approval and URL/egress controls pass.
+## Phase 2C — optional approved direct retrieval
+- [x] Implement single approved public HTTPS GET, IPv4 address validation and pinning, TLS hostname verification, rejection of redirects, bounded extraction, separate staging mount; no automatic or alternative provider requests.
+- [x] Mocked tests for approval, URL/DNS validation, TLS hostname and numeric socket pinning, HTTP failure/size handling and extraction; no real HTTP requests in local test environment.
+- [ ] Windows runtime test with public documentation; cancellation and invalid/private destination rejection; verify staging handoff and local citation retrieval.
+- [ ] Verify actual DNS/HTTP egress and blocked destinations independently; Docker network bridge does not enforce public-only egress.
+- [ ] Add browser-assisted selection; no automatic discovery or crawling until approved and reviewed.
 
 ## Phase 3 — deep research
 - [ ] Evaluate only optional research/extraction components if needed; confirm resource use and licenses. Core local retrieval and synthesis must not require a hosted provider.
